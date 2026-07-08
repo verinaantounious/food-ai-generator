@@ -44,12 +44,28 @@ seconds.
 cd backend
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If you're on a CUDA machine and want the matching torch build, install torch
-first from https://pytorch.org/get-started/locally/ before running the
-command above, then install the rest of `requirements.txt`.
+**Always install into a brand-new venv.** The versions in `requirements.txt`
+are pinned as a known-compatible set (torch 2.12.x + diffusers 0.39.x +
+transformers 5.13.x + peft 0.19.x + accelerate 1.14.x). If an older
+`pip install -U ...` command from elsewhere (a notebook, a tutorial, etc.)
+has already touched the same venv, you can end up with a mismatched mix of
+versions that fail to import. If you ever see errors like `name 'nn' is not
+defined` or imports from modules that don't seem to exist, that's a sign of
+version drift — delete the `venv/` folder and reinstall from a clean one.
+
+PyPI periodically drops wheels for old Python versions, so if `pip install
+-r requirements.txt` can't find one of the pinned versions for your Python
+build, check what versions pip *does* offer (the error message lists them)
+and let me know — the pins may need bumping again.
+
+If you're on a CUDA machine and want a GPU-accelerated torch build, install
+torch first from https://pytorch.org/get-started/locally/ (matching the
+version pinned above) before running the command above, then install the
+rest of `requirements.txt`.
 
 ## 3. Run the backend
 
